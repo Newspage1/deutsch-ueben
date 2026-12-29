@@ -1,7 +1,7 @@
 // Texte der Oberfläche auf Deutsch. Neue Sprache: diese Datei kopieren und nur die Texte rechts übersetzen.
 (window.TEXTE = window.TEXTE || {}).de = {
   hallo: 'Hallo, {x}!', geschichte: 'Heute kommen Freunde zu dir. Kauf ein, zahl an der Kassa und schreib Mia eine Nachricht.',
-  code_frage: 'Wie heißt dein Tier?', code_falsch: 'Dieses Tier kenne ich nicht. Schau noch einmal auf deinen Link.', los: 'Los geht’s',
+  code_frage: 'Welches Tier bist du?', code_falsch: 'Dieses Tier kenne ich nicht. Schau noch einmal auf deinen Link.', los: 'Los geht’s',
   neu: 'neu', themen: 'Alle Themen', punkte: 'Treuepunkte', schwer: 'Wie schwer?', st1: 'leicht', st2: 'mittel', st3: 'schwer', worte: 'Wörter', bon: 'Dein Kassenzettel', bon_leer: 'Hier steht alles, was du schreibst.',
   bon_lehrer: 'Für die Lehrkraft', kopieren: 'Kopieren', kopiert: 'Kopiert.', markiert: 'Der Text ist markiert. Drück Strg + C.', alles_neu: 'Von vorne anfangen', alles_neu2: 'Alle Punkte löschen? Noch einmal klicken.',
   schnell: 'Schnellkassa', schnell_zu: 'Ab 6 Treuepunkten offen', schnell_auf: '60 Sekunden: Schreib, was auf dem Band liegt.', rekord: 'Rekord: {x}', schnell_ende: '{x} Wörter!', schnell_neu: 'Neuer Rekord!', weiter_wort: 'Auslassen',
@@ -26,4 +26,6 @@
   b_pruef: 'Prüfen', b_weiter: 'Weiter', b_hilfe: 'Hilfe', b_hoer: 'Anhören', b_zurueck: 'Zurück ins Geschäft', b_gemerkt: 'Gemerkt', b_zeig: 'Noch einmal zeigen', b_nochmal: 'Noch einmal', b_naechst: 'Nächste Station', b_zahlen: 'Zahlen', b_senden: 'Senden', b_heft: 'Ich habe es geschrieben', b_ueben: 'Diese Wörter üben',
   richtig: 'richtig', falsch: 'falsch', fertig: 'Fertig!', erstversuch: '{a} von {b} beim ersten Versuch', nochueben: 'Diese Wörter übst du noch:', alle_fertig: 'Du hast alles eingekauft!', stufe_hoch: 'Das war leicht für dich. Die nächste Station ist etwas schwerer.', stufe_runter: 'Die nächste Station ist etwas leichter.',
   speicher: 'Achtung: Dieser Browser speichert deine Punkte nicht.',
+  // Wiederholen, Weitermachen, eigener Text
+  wieder: 'Wiederholen', wieder_text: 'Heute zuerst wiederholen: Schreib {n} Wörter vom letzten Mal.', b_weiterm: 'Weitermachen', t_kurz: 'Das ist noch kein ganzer Satz.', t_doppelt: 'Diesen Satz hast du schon geschrieben.', t_deutsch: 'Diesen Satz verstehe ich nicht. Schreib ihn auf Deutsch.', t_verb: 'Ich finde hier kein Verb. Stimmt der Satz?', t_nah: 'Ist „{x}“ richtig geschrieben? Vielleicht meinst du „{y}“.', t_art: 'Es heißt „{a} {n}“. Schau dir den Artikel noch einmal an.', t_sicher: 'Bist du sicher, dass dein Satz stimmt?', t_weg: 'Klick auf einen Satz, wenn du ihn ändern willst.', b_mehr: 'Noch ein Satz',
 };

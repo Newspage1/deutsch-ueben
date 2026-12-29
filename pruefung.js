@@ -174,6 +174,63 @@
     }
     return fehler;
   }
-  const api = { wort, satz, diff, norm, esc, falt };
+
+  // ---------- freier Satz im eigenen Text ----------
+  // Gibt {ok} oder {code, p, art}: 'hart' muss geändert werden, 'sicher' ist ein klarer Fehler (nach dem zweiten Mal darf das Kind bestätigen), 'frage' nur eine Nachfrage.
+  // Lieber einen Fehler übersehen als einen richtigen Satz anstreichen.
+  const V = `gehe geht gehen gehst|kaufe kauft kaufen kaufst|brauche braucht brauchen brauchst|nehme nimmt nehmen nimmst|hole holt holen holst|esse isst essen esst|trinke trinkt trinken trinkst|mag mag mögen magst|möchte möchte möchten möchtest|komme kommt kommen kommst|koste kostet kosten|bezahle bezahlt bezahlen bezahlst|zahle zahlt zahlen zahlst|habe hat haben hast habt|bin ist sind bist seid|fahre fährt fahren fährst|suche sucht suchen suchst|finde findet finden findest|sehe sieht sehen siehst|sage sagt sagen sagst|frage fragt fragen fragst|gebe gibt geben gibst|lege legt legen legst|mache macht machen machst|koche kocht kochen kochst|backe backt backen bäckt|schneide schneidet schneiden|spiele spielt spielen spielst|lerne lernt lernen lernst|lese liest lesen|schreibe schreibt schreiben schreibst|schlafe schläft schlafen|helfe hilft helfen hilfst|warte wartet warten|laufe läuft laufen läufst|trage trägt tragen trägst|bringe bringt bringen bringst|will will wollen willst|kann kann können kannst|muss muss müssen musst|darf darf dürfen darfst|soll soll sollen sollst|stehe steht stehen stehst|bleibe bleibt bleiben|treffe trifft treffen|liebe liebt lieben|heiße heißt heißen|wohne wohnt wohnen|arbeite arbeitet arbeiten|packe packt packen|stelle stellt stellen|schaue schaut schauen|freue freut freuen|schmecke schmeckt schmecken|werde wird werden wirst|weiß weiß wissen|denke denkt denken|teile teilt teilen|feiere feiert feiern|putze putzt putzen|wasche wäscht waschen|höre hört hören|rede redet reden|spreche spricht sprechen|besuche besucht besuchen|vergesse vergisst vergessen|bekomme bekommt bekommen|verkaufe verkauft verkaufen|öffne öffnet öffnen|zeige zeigt zeigen|steige steigt steigen|bestelle bestellt bestellen|kriege kriegt kriegen|sitze sitzt sitzen|liege liegt liegen|fange fängt fangen|reise reist reisen|wünsche wünscht wünschen|grille grillt grillen|probiere probiert probieren|danke dankt danken|lache lacht lachen|renne rennt rennen|ziehe zieht ziehen|nenne nennt nennen`.split('|').map(x => x.split(' '));
+  const ICHF = new Set(V.map(v => v[0])), ERF = new Set(V.map(v => v[1])), WIRF = new Set(V.map(v => v[2]));
+  const FIN = new Set([...V.flat(), ...'war waren hatte hatten ging gingen kaufte kauften kostete kosteten nahm nahmen kam kamen aß tranken trank fuhr fuhren machte machten wollte wollten musste mussten konnte konnten gab sah bezahlte bezahlten wäre hätte würde heißt'.split(' ')]);
+  const AKKV = new Set(V.filter(v => /^(kaufen|brauchen|nehmen|holen|essen|trinken|möchten|suchen|finden|bekommen|bestellen)$/.test(v[2])).flat());
+  const DE_WORT = new Set(`ich du er sie es wir ihr mir mich dir dich ihm ihn ihnen uns euch sich man der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner mein meine meinen meinem meiner dein deine deinen deinem deiner sein seine seinen seinem seiner ihre ihren ihrem ihrer unser unsere unseren unserem unserer und oder aber denn weil wenn dass ob als wie so auch noch nur nicht nichts sehr viel viele vielen mehr wenig wenige etwas alles alle allen jeder jede jeden jedes immer nie oft manchmal heute morgen gestern jetzt dann danach später zuerst zuletzt dort hier da daheim zurück wieder schon bald gleich zusammen allein gern gerne lieber liebsten besten am im in ins an ans auf aus bei beim mit nach vor für ohne um von vom zu zum zur über unter neben zwischen durch bis gegen seit wer was wo wann warum woher wohin wen wem welche welcher welches ja nein bitte danke hallo tschüss einkaufen eingekauft gekauft gegangen gegessen getrunken gekommen gewesen bezahlt gemacht gekostet gut gute guten gutes guter besser groß große großen großes großer klein kleine kleinen kleines kleiner neu neue neuen neues neuer alt alte frisch frische frischen frisches süß süße süßen teuer teure teuren billig billige billigen lecker leckere leckeren leckeres schön schöne schönen schönes schnell langsam müde froh glücklich hungrig durstig fertig voll leer rot rote roten roter grün grüne grünen gelb gelbe gelben blau weiß schwarz kalt kalte kaltes warm warme früh spät zuhause lang lange kurz kurze halb eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig dreißig vierzig fünfzig hundert erste ersten zweite letzte letzten nächste nächsten paar beide beiden andere anderen genug ganz ganze ganzen weg rein raus los mal ihm oben unten links rechts nah weit draußen drinnen zufrieden wichtig gesund gesunde gesundes richtig falsch schade toll super nett nette laut leise fast ungefähr ziemlich zirka genau dafür damit davon dazu deshalb darum trotzdem sonst außerdem endlich plötzlich`.split(/\s+/));
+  const NOMEN = new Set(`Supermarkt Geschäft Geschäfte Markt Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag Wochenende Vormittag Mittag Nachmittag Abend Nacht Tag Tage Woche Uhr Euro Cent Geld Geldtasche Mama Papa Mutter Vater Bruder Schwester Oma Opa Freund Freundin Freunde Freunden Freundinnen Familie Eltern Kind Kinder Schule Kassa Kasse Zettel Einkaufszettel Einkaufsliste Einkaufswagen Einkauf Sackerl Verkäuferin Verkäufer Bus Auto Fahrrad Zug Stadt Straße Kilo Flasche Flaschen Packung Packungen Liter Becher Dose Dosen Tafel Stück Frühstück Abendessen Mittagessen Hunger Durst Tasche Taschen Regal Regale Obst Gemüse Fleisch Küche Tisch Party Geburtstag Haus Wohnung Hause Jause Zucker Mehl Preis Rechnung Hund Katze Lehrer Lehrerin Klasse Sachen Bäcker Park Kino`.split(/\s+/));
+  const NKLEIN = new Map([...NOMEN].map(x => [klein(x), x]));
+  const TAGE = 'montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|vormittag|nachmittag|abend';
+  const VORFELD = new RegExp(`^(heute|morgen|gestern|dann|danach|jetzt|zuerst|später|manchmal|oft|dort|zu hause|im supermarkt|nach der schule|am (?:${TAGE})(?: abend| nachmittag| vormittag)?|heute (?:abend|nachmittag|vormittag)|um \\S+ uhr) (ich|wir|er|es|mama|papa) (\\S+)`);
+  function frei(eingabe, { schon = [], lex = [], dialekt = [], mappe = [] } = {}) {
+    const roh = norm(eingabe).replace(/…/g, '...'), F = (art, code, p) => ({ ok: false, art, code, p });
+    if (!roh) return F('hart', 's_leer');
+    const tok = roh.replace(/[.!?,:;()]+/g, m => (/,/.test(m) ? ' , ' : ' ')).split(' ').filter(Boolean), W = tok.filter(x => x !== ','), low = W.map(klein), n = W.length;
+    if (n < 3 || /\.\.\./.test(roh)) return F('hart', 't_kurz');
+    if (schon.some(x => klein(norm(x)) === klein(roh))) return F('hart', 't_doppelt');
+    if (W[0][0] !== W[0][0].toUpperCase()) return F('hart', 's_satzgross');
+    if (!/[.!?]$/.test(roh)) return F('hart', 's_punkt');
+    const lexw = new Map(); for (const e of lex) for (const x of [e.w, e.pl]) if (x) lexw.set(klein(x), x);
+    const kennt = l => DE_WORT.has(l) || FIN.has(l) || NKLEIN.has(l) || lexw.has(l) || mappe.includes(l) || /^\d+([.:]\d+)?$/.test(l);
+    if (!low.some(l => DE_WORT.has(l) || FIN.has(l))) return F('sicher', 't_deutsch');
+    const zitat = /[:„“"]/.test(eingabe);
+    // klare Fehler
+    for (let i = 0; i < n; i++) {
+      const w = W[i], l = low[i], v = low[i - 1] || '', h = low[i + 1] || '', gross = lexw.get(l) || NKLEIN.get(l);
+      if (i && w === 'Ich' && !zitat) return F('sicher', 's_klein', { n: 'Ich' });
+      if (gross && w === l && !DE_WORT.has(l) && !FIN.has(l)) return F('sicher', 's_gross', { n: esc(w) });
+      const wir = v === 'und' || h === 'und'; // Mama und ich gehen
+      if (l === 'ich' && !wir && !zitat && !low.some(x => ICHF.has(x) || /^(war|hatte|ging|kaufte|wollte|musste|konnte|kam|aß|trank|nahm|fuhr|machte|würde|hätte|wäre|bezahlte|gab|sah)$/.test(x))) for (const x of [h, v]) if (ERF.has(x) || WIRF.has(x)) { const b = V.find(y => y[1] === x || y[2] === x); return F('sicher', 's_form', { x: 'ich ' + b[0] }); }
+      if (l === 'wir' && !low.some(x => WIRF.has(x) || /en$/.test(x) && FIN.has(x))) for (const x of [h, v]) if (ICHF.has(x) || ERF.has(x)) { const b = V.find(y => y[0] === x || y[1] === x); return F('sicher', 's_form', { x: 'wir ' + b[2] }); }
+      if (l === 'kosten' && /^(das|es)$/.test(v)) return F('sicher', 's_form', { x: v + ' kostet' });
+      // Artikel, der in keinem Fall passt
+      const m = lex.find(y => y.pl && y.pl !== y.w && klein(y.pl) === l && !y.a.includes('/')); if (m && /^(ein|eine|einen)$/.test(v)) return F('sicher', 's_ez', { x: EIN[m.a] + ' ' + m.w, y: m.pl });
+      const e = lex.find(y => klein(y.w) === l); if (!e || !v || tok[tok.indexOf(w) - 1] === ',') continue;
+      const a = e.a, mz = e.pl === e.w; if (a.includes('/') || dialekt.includes(e.w)) continue;
+      const st = stamm(v), f = st ? 'ein' + v.slice(st.length) : v, nachV = FIN.has(low[i - 2] || '');
+      const nie = { der: ['eine', ...(mz ? [] : ['die']), ...(nachV ? [] : ['das'])], die: ['ein', 'einen', 'einem', 'den', 'dem', ...(nachV ? [] : ['das'])], das: ['eine', 'einen', 'der', 'den', 'einer', ...(mz ? [] : ['die'])] }[a];
+      const akk = AKKV.has(low[i - 2] || '') || /^(ich|wir)$/.test(low[i - 2] || '') && AKKV.has(low[i - 3] || '');
+      if (nie.includes(f) || a === 'der' && f === 'ein' && akk && !mz) return F('sicher', akk ? 's_art' : 't_art', { a, n: e.w });
+      const z = ZAHL.indexOf(v); if (e.z && e.pl && !mz && (z > 1 || /^\d+$/.test(v) && +v > 1)) return F('sicher', 's_mz', { z: esc(v) });
+      if (e.z && e.pl && !mz && (AKKV.has(v) || /^(ich|wir)$/.test(v) && AKKV.has(low[i - 2] || ''))) return F('sicher', 's_artfehlt', { n: e.w });
+    }
+    const vf = roh.endsWith('?') ? null : VORFELD.exec(low.join(' '));
+    if (vf && FIN.has(vf[3])) { const k = vf[1].split(' ').length, wer = W[k]; return F('sicher', 's_platz2', { x: esc(`${W.slice(0, k).join(' ')} ${vf[3]} ${klein(wer) === 'mama' || klein(wer) === 'papa' ? wer : klein(wer)} …`) }); }
+    // Nachfragen: vielleicht verschrieben, vielleicht fehlt das Verb
+    const alle = [...DE_WORT, ...FIN, ...NOMEN, ...lexw.values()];
+    for (const w of W) { const l = klein(w); if (kennt(l) || l.length < 3) continue;
+      const u = alle.find(x => platt(x) === platt(w)); if (u) return F('frage', 't_nah', { x: esc(w), y: u });
+      if (l.length < 5) continue;
+      const nah = alle.filter(x => x.length > 4 && abstand(klein(x), l) === 1 && !/^(e|n|s|en|es|er|st|t|r|m)$/.test(l.startsWith(klein(x)) ? l.slice(x.length) : klein(x).startsWith(l) ? x.slice(l.length) : '') && !(w[0] !== l[0] && x[0] === klein(x)[0] && w !== W[0]));
+      if (nah.length === 1 || nah.length && nah.every(x => klein(x).slice(0, 4) === klein(nah[0]).slice(0, 4))) return F('frage', 't_nah', { x: esc(w), y: nah[0] }); }
+    if (!low.some((x, i) => FIN.has(x) || (W[i] === x || !i) && !DE_WORT.has(x) && !lexw.has(x) && !NKLEIN.has(x) && /(t|en|e|ern|eln)$/.test(x))) return F('frage', 't_verb');
+    return { ok: true };
+  }
+  const api = { wort, satz, frei, diff, norm, esc, falt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else w.PRUEF = api;
 })(typeof window !== 'undefined' ? window : globalThis);
