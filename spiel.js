@@ -151,7 +151,7 @@ function feld(t, { vor = '', nach = '', zeile, breit = '', pruef, hilfe, senden 
   $('#hilfe').onclick = hilfe || (() => { G.tipp++; fb('tipp', `${T('f_hilfe')} <span class="diff" lang="de">${maske(t.loes[0], G.tipp > 1)}</span>`); e.focus(); });
   $('#ok').onclick = pruef || (() => {
     const u = e.value, r = PRUEF.wort(u, t.loes);
-    if (G.ab) { if (r.ok) { G.fertig = 1; drucke(zeile || t.loes[0], 0); return void (G.i++, zeig()); } e.select(); return; }
+    if (G.ab) { if (r.ok) { G.fertig = 1; drucke(zeile || t.loes[0], 0); return void (G.i++, zeig()); } fb('schlecht', `${r.code === 'leer' ? T('f_ab') : T(r.code, r.p)}<br>${T('f_loesung')} <span class="loes" lang="de">${esc(t.loes[0])}</span>${hoer(t.loes[0])}`); e.select(); return; }
     if (r.code === 'leer') return fb('tipp', T('leer'));
     if (r.ok) { e.disabled = true; return richtig(t, { zeile: zeile || t.loes[0] }); }
     if (t.t === 'mehrzahl' && PRUEF.norm(u).toLowerCase() === t.w.w.toLowerCase()) r.code = 'einzahl';

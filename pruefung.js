@@ -168,7 +168,7 @@
       if (/^viel/.test(det)) { if ((det === 'viele') === !!pl) return gut; fehler = fehler || { code: 's_mz', p: { z: 'viele' } }; continue; }
       if (sg && gs.some(a => form === EIN[a] || form === DEF[a])) return gut;
       if (pl && (det === 'die' || (st && form === 'eine'))) return gut;
-      if (pl && !sg && /^ein/.test(form)) { fehler = { code: 's_ez', p: { x: EIN[gs[0]] + ' ' + e.w } }; continue; }
+      if (pl && !sg && /^ein/.test(form)) { fehler = { code: 's_ez', p: { x: EIN[gs[0]] + ' ' + e.w, y: e.pl } }; continue; }
       if (sg) fehler = { code: 's_art', p: { a: gs[0], n } };
       else fehler = fehler || { code: 's_mz', p: { z: 'die' } };
     }
