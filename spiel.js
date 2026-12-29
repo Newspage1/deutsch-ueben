@@ -122,7 +122,7 @@ function ueben(l) { G = { i: 0, st: { id: 'ueben', de: DE.worte }, nr: -1, q: mi
 // ---------- eine Aufgabe zeigen ----------
 function zeig() {
   const t = G.q[G.i]; if (!t) return ende();
-  Object.assign(G, { v: 0, weich: 0, tipp: 0, fertig: 0, ab: 0 });
+  Object.assign(G, { v: 0, weich: 0, tipp: 0, fertig: 0, ab: 0, dia: 0 });
   rahmen(`<div class="weg"><button type="button" id="zurueck">${T('b_zurueck')}</button><h2 lang="de">${G.st.de}</h2><div class="spur" role="progressbar" aria-valuemin="0" aria-valuemax="${G.q.length}" aria-valuenow="${G.i}"><i style="width:${G.i / G.q.length * 100}%"></i>${figur('klein')}</div></div><section class="aufgabe"><div id="arb"></div><div id="fb" role="status"></div><div id="kn" class="knoepfe"></div></section>`);
   $('.spur .figur').style.left = `calc(${G.i / G.q.length * 100}% - 27px)`;
   $('#zurueck').onclick = laden; ZEIG[t.t](t); }
@@ -140,6 +140,13 @@ function daneben(t, loes, warum = '') { // Lösung zeigen, Aufgabe kommt später
 }
 function weiterKnopf() { $('#kn').innerHTML = knopf('weiter', 'b_weiter', 'haupt'); const w = $('#weiter'); w.onclick = () => { G.i++; zeig(); }; w.focus({ preventScroll: true }); w.scrollIntoView({ block: 'nearest' }); }
 
+// ---------- „der Zwiebel“: in Österreich üblich, darum einmal je Aufgabe ein Hinweis statt eines Fehlers ----------
+const dialekt = (u, gut, merk = G) => {
+  let x = '', y = ''; if (merk.dia) return '';
+  const u2 = TH.dialekt.reduce((s, n) => s.replace(new RegExp(`(^|\\s)(der|den|einen) ${n}(?![a-zäöüß])`, 'gi'), (m, vor, a) => { const r = /^e/i.test(a) ? 'eine' : 'die'; x = `${a.toLowerCase()} ${n}`; y = `${r} ${n}`; return vor + (a[0] === a[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r) + ' ' + n; }), u);
+  if (!x || !gut(u2)) return ''; merk.dia = 1; return T('f_at', { x, y });
+};
+
 // ---------- Schreibfeld ----------
 const maske = (a, viel) => a.split(' ').map(w => [...w].map((c, i) => /[.,!?]/.test(c) ? c : i === 0 || (viel && i % 2 === 0) ? esc(c) : '_').join(' ')).join('&emsp;');
 function feld(t, { vor = '', nach = '', zeile, breit = '', pruef, hilfe, senden } = {}) { // baut Eingabe, Tasten und Knöpfe
@@ -154,6 +161,7 @@ function feld(t, { vor = '', nach = '', zeile, breit = '', pruef, hilfe, senden 
     if (G.ab) { if (r.ok) { G.fertig = 1; drucke(zeile || t.loes[0], 0); return void (G.i++, zeig()); } fb('schlecht', `${r.code === 'leer' ? T('f_ab') : T(r.code, r.p)}<br>${T('f_loesung')} <span class="loes" lang="de">${esc(t.loes[0])}</span>${hoer(t.loes[0])}`); e.select(); return; }
     if (r.code === 'leer') return fb('tipp', T('leer'));
     if (r.ok) { e.disabled = true; return richtig(t, { zeile: zeile || t.loes[0] }); }
+    const h = dialekt(PRUEF.norm(u), z => PRUEF.wort(z, t.loes).ok); if (h) { fb('tipp', h); return e.focus(); }
     if (t.t === 'mehrzahl' && PRUEF.norm(u).toLowerCase() === t.w.w.toLowerCase()) r.code = 'einzahl';
     if (r.weich && G.weich < 3) G.weich++; else G.v++;
     if (G.v > 2) { // abschreiben statt weiterraten
@@ -190,7 +198,7 @@ const ZEIG = {
   },
   band(t) {
     $('#arb').innerHTML = auf('a_band') + `<div class="laufband"><div class="stueck">${bild(t.w.b)}<b lang="de">${t.w.w}</b></div></div>`;
-    optionen(['der', 'die', 'das'], (a, b) => { if (a === t.w.a) { b.classList.add('gut'); $('.stueck').classList.add('weg'); return richtig(t, { zeile: voll(t.w), k: 'klein' }); } b.classList.add('schlecht'); b.disabled = true; G.v++; if (G.v > 1) return daneben(t, voll(t.w)); fb('schlecht', T('f_artfalsch', { x: a })); }, 'tueten');
+    optionen(['der', 'die', 'das'], (a, b) => { if (a === t.w.a) { b.classList.add('gut'); $('.stueck').classList.add('weg'); return richtig(t, { zeile: voll(t.w), k: 'klein' }); } const d = dialekt(a + ' ' + t.w.w, z => z === voll(t.w)); if (d) { b.disabled = true; return fb('tipp', d); } b.classList.add('schlecht'); b.disabled = true; G.v++; if (G.v > 1) return daneben(t, voll(t.w)); fb('schlecht', T('f_artfalsch', { x: a })); }, 'tueten');
   },
   lesen() {
     $('#arb').innerHTML = auf('a_lies') + `<h3 lang="de">${TH.text.titel} ${hoer(TH.text.s.join(' '))}</h3><ul class="text">${TH.text.s.map(x => `<li><button type="button" lang="de">${x}</button><span ${D.stufe > 1 ? 'hidden' : ''}>${ue(x)}</span></li>`).join('')}</ul>`;
@@ -218,7 +226,7 @@ const ZEIG = {
   },
   einen(t) {
     $('#arb').innerHTML = auf('a_einen') + ware(t.w, `<b lang="de">${voll(t.w)}</b>`) + `<p class="gross" lang="de">Ich kaufe <u class="strich"></u> ${t.w.w}.</p>` + (D.stufe === 1 ? regelTafel() : '');
-    optionen(['einen', 'eine', 'ein'], (o, b) => { if (o + ' ' + t.w.w === akk(t.w)) { b.classList.add('gut'); return richtig(t, { zeile: `Ich kaufe ${akk(t.w)}.`, k: 'klein' }); } b.classList.add('schlecht'); b.disabled = true; G.v++; const h = T('artikelregel', { a: t.w.a, n: t.w.w }); if (G.v > 1) return daneben(t, `Ich kaufe ${akk(t.w)}.`, h); fb('schlecht', h); }, 'dreier');
+    optionen(['einen', 'eine', 'ein'], (o, b) => { if (o + ' ' + t.w.w === akk(t.w)) { b.classList.add('gut'); return richtig(t, { zeile: `Ich kaufe ${akk(t.w)}.`, k: 'klein' }); } const d = dialekt(o + ' ' + t.w.w, z => z === akk(t.w)); if (d) { b.disabled = true; return fb('tipp', d); } b.classList.add('schlecht'); b.disabled = true; G.v++; const h = T('artikelregel', { a: t.w.a, n: t.w.w }); if (G.v > 1) return daneben(t, `Ich kaufe ${akk(t.w)}.`, h); fb('schlecht', h); }, 'dreier');
   },
   einenschreib(t) { $('#arb').innerHTML = auf('a_einenschreib') + ware(t.w, D.stufe < 3 ? `<b lang="de">${voll(t.w)}</b>` : '') + (D.stufe === 1 ? regelTafel() : ''); feld(t, { vor: 'Ich kaufe', nach: '.', zeile: `Ich kaufe ${t.loes[0]}.` }); },
   satz(t) { $('#arb').innerHTML = auf('a_satz') + (t.w ? `<div class="ware">${bild(t.w.b)}<span>${ue('Ich kaufe …')} (${ue(voll(t.w))})</span></div>` : `<p class="gross">${ue(t.q)}</p>`); feld(t, { breit: 'lang' }); },
@@ -258,6 +266,7 @@ const ZEIG = {
       if (r.ok) return fertig(u, r.nomen[0]?.wort || '');
       if (r.code === 's_leer') return fb('tipp', T(r.code));
       if (r.frei) { fb('tipp', T('s_unbekannt', r.p) + `<br>${knopf('lassen', 'b_lassen')}`); $('#lassen').onclick = () => { D.frei.push(r.unbekannt[0]); fertig(u, esc(r.unbekannt[0])); }; return; }
+      const h = dialekt(u, z => PRUEF.satz(z, { ...c, min }, TH.lex).ok); if (h) { fb('tipp', h); return e.focus(); }
       if (/s_punkt|s_satzgross/.test(r.code) && G.weich < 3) G.weich++; else G.v++;
       if (G.v > 2) stuetze(true);
       fb('schlecht', T(r.code, r.p) + (G.v > 3 ? `<br>${T('f_loesung')} <span class="loes" lang="de">${c.anfang.replace('…', c.art === 'uhr' ? 'vier Uhr' : ka[0])}.</span>` : '')); e.focus();
@@ -285,7 +294,7 @@ function worte() { seite('worte', `<div class="worte">${TH.woerter.map(w => `<di
 function schnell() {
   let rest = 60, n = 0, w = null, alt = null; seite('schnell', `${auf('schnell_auf')}<div class="kasse"><b id="sek">60</b><b id="anz">0</b></div><div class="laufband"><div class="stueck" id="st"></div></div><div id="arb"></div><div id="fb" role="status"></div><div id="kn" class="knoepfe"></div>`);
   const neu = () => { do w = pick(TH.woerter); while (w === alt); alt = w; $('#st').innerHTML = bild(w.b); $('#st').classList.remove('stueck'); void $('#st').offsetWidth; $('#st').classList.add('stueck'); $('#ein').value = ''; $('#ein').focus(); };
-  feld({ loes: [''] }, { pruef: () => { if (!$('#ein').value.trim()) return; const r = PRUEF.wort($('#ein').value, [w.w, voll(w)]); if (r.ok) { n++; $('#anz').textContent = n; fb('gut', `<span class="loes" lang="de">${voll(w)}</span>`); neu(); } else fb('schlecht', r.code === 'f_nein' ? T('f_nein') : T(r.code, r.p)); }, hilfe: () => { fb('tipp', `<span class="loes" lang="de">${voll(w)}</span>`); neu(); } });
+  feld({ loes: [''] }, { pruef: () => { if (!$('#ein').value.trim()) return; const r = PRUEF.wort($('#ein').value, [w.w, voll(w)]); if (r.ok) { n++; $('#anz').textContent = n; fb('gut', `<span class="loes" lang="de">${voll(w)}</span>`); neu(); } else { const h = dialekt(PRUEF.norm($('#ein').value), z => z === voll(w), {}); fb(h ? 'tipp' : 'schlecht', h || T(r.code, r.p)); } }, hilfe: () => { fb('tipp', `<span class="loes" lang="de">${voll(w)}</span>`); neu(); } });
   $('#hilfe').innerHTML = `<b lang="de">${DE.weiter_wort}</b>${zweit() ? `<small>${T('weiter_wort')}</small>` : ''}`; $('#zurueck').onclick = laden; neu(); clearInterval(uhr);
   uhr = setInterval(() => { if (!$('#sek')) return clearInterval(uhr); $('#sek').textContent = --rest; if (rest > 0) return; clearInterval(uhr); const rek = n > D.rekord; D.rekord = Math.max(D.rekord, n); sichern(); $('.aufgabe').innerHTML = `${figur()}<h1>${T('schnell_ende', { x: n })}</h1><p>${rek ? T('schnell_neu') : T('rekord', { x: D.rekord })}</p><div class="knoepfe">${knopf('noch', 'b_nochmal', 'haupt')}</div>`; $('.aufgabe').classList.add('ende'); $('#noch').onclick = schnell; }, 1000);
 }

@@ -13,7 +13,7 @@
   zwei_dinge: 'Schreib zwei Dinge, mit „und“.', merke: 'Merke',
   lob: ['Richtig!', 'Genau!', 'Stimmt!', 'Sehr gut!'],
   f_leer: 'Achte auf die Abstände zwischen den Wörtern.', leer: 'Schreib zuerst eine Antwort.', f_gross: 'Fast! Nomen schreibt man auf Deutsch groß.', f_klein: 'Fast! Hier schreibt man klein.', f_umlaut: 'Fast! Achte auf ä, ö, ü und ß. Die Tasten sind unter dem Schreibfeld.',
-  f_beistrich: 'Fast! Achte auf den Beistrich.', f_artfehlt: 'Das Wort stimmt. Schreib auch der, die oder das davor.', f_einfehlt: 'Das Wort stimmt. Schreib auch einen, eine oder ein davor.', f_artfalsch: 'Das Wort stimmt, aber „{x}“ passt nicht.',
+  f_beistrich: 'Fast! Achte auf den Beistrich.', f_artfehlt: 'Das Wort stimmt. Schreib auch der, die oder das davor.', f_einfehlt: 'Das Wort stimmt. Schreib auch einen, eine oder ein davor.', f_at: '„{x}“ hörst du in Österreich oft. In der Schule schreiben wir: <b lang="de">{y}</b>.', f_artfalsch: 'Das Wort stimmt, aber „{x}“ passt nicht.',
   f_nah: 'Fast! Rot ist falsch, ▢ heißt: Hier fehlt ein Buchstabe.<br><span class="diff" lang="de">{d}</span>', f_nein: 'Das passt noch nicht. Versuch es noch einmal.', f_hilfe: 'Hilfe:', f_loesung: 'So ist es richtig:', f_ab: 'Schreib es jetzt ab.', f_spaeter: 'Das kommt später noch einmal.',
   f_heisst: '„{x}“ heißt: {y} Das passt hier nicht.', f_ordnen: 'Die ersten {n} Wörter stimmen und bleiben liegen.', f_ordnen0: 'Schon das erste Wort stimmt nicht. Ein Satz beginnt mit einem großen Buchstaben.', f_alle: 'Es sind noch Wörter übrig.',
   f_zuviel: 'Das ist zu viel. Du hast {x} hingelegt.', f_zuwenig: 'Das ist zu wenig. Du hast {x} hingelegt.', f_dasist: 'Das ist {x}.', f_text: 'Schau noch einmal in den Text.', f_schon: 'Das steht schon auf dem Zettel.',
