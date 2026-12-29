@@ -16,7 +16,7 @@ const euro = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 
 // ---------- Zustand ----------
 let KIND, CODE, TH, UE, TXT, DE, D, G = null, uhr = 0, letzte = Date.now(), stimme = null, speicherOk = true;
-const T = (k, p) => fuell(TXT[k] ?? DE[k] ?? k, p);
+const T = (k, p) => fuell(TXT[k] ?? DE[k] ?? k, p && TXT.dir ? Object.fromEntries(Object.entries(p).map(([a, b]) => [a, `<bdi>${b ?? ''}</bdi>`])) : p); // von rechts nach links: Eingesetztes abgrenzen
 const fuell = (s, p) => p ? String(s).replace(/\{(\w+)\}/g, (_, k) => p[k] ?? '') : s;
 const ue = s => UE[s] || '';                         // Übersetzung eines deutschen Satzes
 const zweit = () => TXT !== DE;                       // Oberfläche nicht deutsch?
@@ -46,7 +46,7 @@ async function los() {
   LS.set('du_code', CODE);
   const ui = KIND.oberflaeche || KIND.sprache;
   if (!TEXTE[ui]) await lade(`sprachen/${ui}.js${v}`);
-  TXT = TEXTE[ui]; document.documentElement.lang = ui;
+  TXT = TEXTE[ui]; document.documentElement.lang = TXT.lang || ui; document.body.classList.toggle('rtl', TXT.dir === 'rtl'); document.body.classList.toggle('fremd', /^(ar|th|zh)$/.test(ui));
   if (KIND.themen.length === 1) return thema(KIND.themen[0]);
   themen();
 }
@@ -190,7 +190,7 @@ const ZEIG = {
     $$('[data-w]').forEach(b => b.onclick = () => { if (G.fertig) return; const w = l[+b.dataset.w];
       if (w === t.w) { b.classList.add('gut'); return richtig(t, { zeile: null }); }
       b.classList.add('schlecht'); b.disabled = true; G.v++; if (G.v > 1) { $$('[data-w]').forEach(x => { if (l[+x.dataset.w] === t.w) x.classList.add('gut'); }); return daneben(t, voll(t.w), `${ue(voll(t.w))} =`); }
-      fb('schlecht', T('f_heisst', { x: voll(w), y: ue(voll(w)) + '.' })); });
+      fb('schlecht', T('f_heisst', { x: voll(w), y: ue(voll(w)) + (TXT.punkt ?? '.') })); });
   },
   wort(t) {
     const s = D.stufe, los2 = () => { $('#arb').innerHTML = auf('a_schreib') + ware(t.w, s === 2 ? `<span class="maske" lang="de">${maske(t.w.w)}</span>` : ''); feld(t); fb('', ''); };

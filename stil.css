@@ -8,7 +8,7 @@
 @font-face{font-family:Hand;src:url(schrift/patrick-hand-latin-400-normal.woff2) format("woff2")}
 :root{color-scheme:light;--tinte:#14304a;--fliese:#e6f1f4;--fuge:#d2e4ea;--regal:#1f6f78;--regal2:#164f57;--schild:#ffd21f;--tomate:#c9301f;--gurke:#22703a;--gutbg:#d9f0dd;--nobg:#fde1dc;--tippbg:#fff3b8;--papier:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--tinte);font:400 18px/1.45 Nunito,"Segoe UI",sans-serif;background:var(--fliese) linear-gradient(var(--fuge) 2px,transparent 2px) 0 0/64px 64px;background-image:linear-gradient(var(--fuge) 2px,transparent 2px),linear-gradient(90deg,var(--fuge) 2px,transparent 2px);background-size:64px 64px}
+body{margin:0;color:var(--tinte);font:400 18px/1.45 Nunito,"Segoe UI","Leelawadee UI","Microsoft YaHei UI","Geeza Pro",Thonburi,"PingFang SC",sans-serif;background:var(--fliese) linear-gradient(var(--fuge) 2px,transparent 2px) 0 0/64px 64px;background-image:linear-gradient(var(--fuge) 2px,transparent 2px),linear-gradient(90deg,var(--fuge) 2px,transparent 2px);background-size:64px 64px}
 h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}h1,h2,h3{font-weight:800;line-height:1.15}ul,ol{list-style:none}small{font-size:15px;font-weight:400}b{font-weight:700}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--papier);border:2px solid var(--tinte);border-radius:10px;padding:8px 16px;min-height:46px;line-height:1.2}
 button small{display:block}button:hover{background:#eef6f8}button:disabled{cursor:default;opacity:.55}
@@ -61,7 +61,7 @@ aside{position:sticky;top:18px}
 .ware{display:flex;align-items:center;gap:20px;font-size:22px;margin:4px 0 16px}.ware img{width:128px;background:#eef7f8;border-bottom:10px solid var(--regal);padding:6px}.ware b{font-size:28px;font-weight:800}
 .maske,.diff{font-weight:700;font-size:25px;letter-spacing:1px}.diff i{font-style:normal;color:var(--tomate);text-decoration:line-through}.diff u{color:var(--tomate);text-decoration:none}
 .feld{display:flex;align-items:center;gap:12px;max-width:560px;font-size:26px;font-weight:700}.feld.lang{max-width:none}.feld span{white-space:nowrap;flex:none}
-input[type=text]{font:700 25px/1.3 Nunito,"Segoe UI",sans-serif;color:inherit;width:100%;padding:9px 14px;border:3px solid var(--tinte);border-radius:8px;background:#fff}input:disabled{background:var(--gutbg);opacity:1}
+input[type=text]{font:700 25px/1.3 Nunito,"Segoe UI","Leelawadee UI","Microsoft YaHei UI","Geeza Pro",Thonburi,"PingFang SC",sans-serif;color:inherit;width:100%;padding:9px 14px;border:3px solid var(--tinte);border-radius:8px;background:#fff}input:disabled{background:var(--gutbg);opacity:1}
 .tasten{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tasten button{width:44px;min-height:42px;padding:0;font-weight:700;font-size:20px;border-width:1px}
 #fb{margin-top:16px;border-radius:8px;padding:12px 16px}#fb:empty{display:none}#fb.gut,#fb.schlecht,#fb.tipp{border-left:8px solid}#fb.tipp{background:var(--tippbg);border-color:var(--schild)}#fb button{margin-top:8px}#fb .hoer{margin:0}
 .loes{font-size:24px;font-weight:800}
@@ -91,3 +91,9 @@ textarea{width:100%;font:15px/1.5 Consolas,Menlo,monospace;padding:14px;border:2
 @media(max-width:900px){.blatt{grid-template-columns:minmax(0,1fr);padding:12px}aside{position:static}.regale{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei{grid-template-columns:minmax(0,1fr)}.aufgabe{padding:16px}.weg{grid-template-columns:auto 1fr}.spur{grid-column:1/-1}.tafel h1{font-size:34px}.auslage>*{height:100px}.auslage img{height:72px}.tueten button{width:29%}.wahl.tueten{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:620px){.laden{grid-template-columns:minmax(0,1fr)}.laden .figur{grid-row:auto}.regale{grid-template-columns:minmax(0,1fr)}.feld{flex-wrap:wrap}.auslage>*{height:84px}.auslage img{height:58px}fieldset{flex-wrap:wrap}}
+/* Übersetzungen in anderer Schrift etwas größer, Arabisch von rechts nach links; Deutsch bleibt immer von links nach rechts */
+.fremd :is(small,.auf span,.uebers,.ware span,.worte span,.text li span):not([lang=de]){font-size:max(17px,1em);line-height:1.5}.fremd .bon :is(.leer,.summe span,small,button){font-family:Nunito,"Segoe UI","Leelawadee UI","Microsoft YaHei UI","Geeza Pro",Thonburi,"PingFang SC",sans-serif;font-size:15px}
+.rtl :is(small,.auf span,.uebers,.ware>span,.tafel p,.gruss h2,.gruss p,legend,.text li span,.worte span,.leer,.summe span,.ende h1,.ende h3,.ende>p,.meldung,.eingang h1,#zurueck,#lehrer,#fb){direction:rtl;unicode-bidi:isolate}
+.rtl [lang=de]{direction:ltr!important;unicode-bidi:isolate}
+.rtl :is(.auf span,.gruss h2,.gruss p,.uebers,.text li span,.worte span){width:fit-content;justify-self:start}
+.rtl #fb{width:fit-content;min-width:min(100%,440px);max-width:100%;text-align:right}.rtl #fb.gut,.rtl #fb.schlecht,.rtl #fb.tipp{border-left:0;border-right:8px solid}.rtl #fb.gut{border-color:var(--gurke)}.rtl #fb.schlecht{border-color:var(--tomate)}.rtl #fb.tipp{border-color:var(--schild)}
