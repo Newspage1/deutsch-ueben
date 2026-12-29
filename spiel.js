@@ -156,7 +156,7 @@ function wiederholen() {
   const st = { id: 'wieder', de: DE.wieder }; D.wtag = heute();
   if (D.lauf.wieder?.tag === heute() && fortsetzen('wieder', st, -2)) return;
   delete D.lauf.wieder; drucke(st.de, 0, 'kopf');
-  G = neuG(st, -2, mix(wiederWoerter()).map((w, i) => D.stufe === 3 && D.st.einen && i % 2 && TH.einen.includes(w.w) ? { t: 'einenschreib', w, loes: [akk(w)] } : W(w, { wh: 1 }))); zeig();
+  G = neuG(st, -2, wiederWoerter().map((w, i) => D.stufe === 3 && D.st.einen && i % 2 && TH.einen.includes(w.w) ? { t: 'einenschreib', w, loes: [akk(w)] } : W(w, { wh: 1 }))); zeig();
 }
 
 // ---------- eine Aufgabe zeigen ----------
@@ -332,7 +332,7 @@ const ZEIG = {
       }
       stuetze(); const l = s === 1 ? E.leicht[t.pos ?? i] : null;
       const nimm = (x, gut) => { t.s.splice(t.pos ?? i, 0, { t: x, e: gut && !fehler && !G.tipp ? 1 : 0, u: gut ? 0 : 1 }); drucke(x, gut && !fehler, 'satz'); t.pos = undefined; t.entwurf = t.rest || ''; t.rest = ''; G.tipp = 0; fb('', ''); merk(); male(); };
-      const e = feld(t, { breit: 'lang', hilfe: () => { if (l) { G.tipp++; fb('tipp', `${T('f_hilfe')} <span class="loes" lang="de">${l.bsp}</span>`); } else { hilfe = 1; stuetze(); if (s === 1) fb('', ''); } e.focus(); }, pruef: () => {
+      const e = feld(t, { breit: 'lang', hilfe: () => { if (l) { G.tipp++; fb('tipp', `${T('f_hilfe')} <span class="loes" lang="de">${l.bsp}</span>`); } else { hilfe = 1; stuetze(); if (s === 1) fb('', ''); } e.focus({ preventScroll: true }); $('#kn').scrollIntoView({ block: 'nearest' }); }, pruef: () => {
         const u = PRUEF.norm(e.value), r = PRUEF.frei(u, { schon: t.s.map(x => x.t), lex: TH.lex, dialekt: TH.dialekt, mappe: TH.mappe });
         if (r.ok) return nimm(u, true);
         if (r.code === 's_leer') return fb('tipp', T('s_leer'));
@@ -341,7 +341,7 @@ const ZEIG = {
         fb(r.art === 'frage' ? 'tipp' : 'schlecht', T(r.code, r.p) + (r.art === 'sicher' && lass ? `<br>${T('t_sicher')}` : '') + (lass ? `<br>${knopf('lassen', 'b_lassen')}` : '') + (l && fehler > 2 ? `<br>${T('f_hilfe')} <span class="loes" lang="de">${l.bsp}</span>` : ''));
         if (lass) $('#lassen').onclick = () => nimm(u, false); e.focus({ preventScroll: true }); $('#kn').scrollIntoView({ block: 'nearest' });
       } });
-      e.value = t.entwurf || ''; e.oninput = () => { t.entwurf = e.value; merk(); }; e.scrollIntoView({ block: 'nearest' });
+      e.value = t.entwurf || ''; e.oninput = () => { t.entwurf = e.value; merk(); }; $('#kn').scrollIntoView({ block: 'nearest' });
       $$('[data-e]').forEach(b => b.onclick = () => { if (t.pos !== undefined) return e.focus(); t.rest = e.value; t.pos = +b.dataset.e; t.entwurf = t.s.splice(t.pos, 1)[0].t; fb('', ''); merk(); male(); });
     };
     male();

@@ -20,7 +20,7 @@
   f_zuviel: '太多了。你放了 {x}。', f_zuwenig: '太少了。你放了 {x}。', f_dasist: '是 {x}。', f_text: '再看看短文。', f_schon: '这个已经在单子上了。',
   einzahl: '这是单数。请写复数。', artikelregel: '应该说 “{a} {n}”。在 “Ich kaufe” 后面：der → einen, die → eine, das → ein。',
   s_leer: '先写一个句子。', s_verb: '少了动词。这样开头：<b lang="de">{x}</b>', s_subj: '谁？写 “ich” 或 “wir”。这样开头：<b lang="de">{x}</b>', s_form: '注意动词：<b lang="de">{x}</b>', s_platz2: '动词在第二位：<b lang="de">{x}</b>', s_klein: '“{n}” 在这里要小写。',
-  s_ding: '是什么东西？请再写一种超市里的东西。', s_art: '应该说 “{a} {n}”。这里：der → einen, die → eine, das → ein。', s_artfehlt: '“{n}” 前面少了 “einen”、“eine” 或 “ein”。也可以写复数。', s_plural: '这里要用 “{n}” 的复数。',
+  s_ding: '哪种东西？请写出一种超市里的东西。', s_art: '应该说 “{a} {n}”。这里：der → einen, die → eine, das → ein。', s_artfehlt: '“{n}” 前面少了 “einen”、“eine” 或 “ein”。也可以写复数。', s_plural: '这里要用 “{n}” 的复数。',
   s_mz: '“{z}” 后面要用复数。', s_ez: '“ein”、“eine”、“einen” 后面要用单数。写 <b lang="de">{y}</b> 或 <b lang="de">{x}</b>。', s_gross: '“{n}” 是名词，第一个字母要大写。', s_satzgross: '句子开头的字母要大写。', s_punkt: '句子最后少了句号（ . ）。',
   s_gern: '还要写 “gern”：<b lang="de">{x}</b>', s_trinken: '“{n}” 可以喝吗？选一种饮料。', s_essen: '“{n}” 可以吃吗？选一种吃的。', s_zwei: '写两样东西，用 “und” 连起来。', s_unklar: '“{n}” 这个词在这里不合适。请写一种超市里的东西。',
   s_unbekannt: '我不认识 “{n}” 这个词。你写对了吗？', s_um: '什么时候？写 “um … Uhr”。', s_einuhr: '要说 “ein Uhr”，不说 “eins Uhr”。', b_lassen: '对，没写错',
