@@ -1,0 +1,3 @@
+Bilder (Ordner img): OpenMoji, https://openmoji.org, Lizenz CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (verkleinert)
+Schrift Nunito: SIL Open Font License 1.1, Lizenztext im Ordner schrift
+Schrift Patrick Hand: SIL Open Font License 1.1, Lizenztext im Ordner schrift

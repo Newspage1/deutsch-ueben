@@ -1,0 +1,93 @@
+/* Supermarkt: Fliesenboden, Regale in Petrol, gelbe Preisschilder, rechts der Kassenzettel */
+@font-face{font-family:Nunito;font-weight:400;src:url(schrift/nunito-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Nunito;font-weight:400;src:url(schrift/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Nunito;font-weight:700;src:url(schrift/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Nunito;font-weight:700;src:url(schrift/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Nunito;font-weight:800;src:url(schrift/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Nunito;font-weight:800;src:url(schrift/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Hand;src:url(schrift/patrick-hand-latin-400-normal.woff2) format("woff2")}
+:root{color-scheme:light;--tinte:#14304a;--fliese:#e6f1f4;--fuge:#d2e4ea;--regal:#1f6f78;--regal2:#164f57;--schild:#ffd21f;--tomate:#c9301f;--gurke:#22703a;--gutbg:#d9f0dd;--nobg:#fde1dc;--tippbg:#fff3b8;--papier:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--tinte);font:400 18px/1.45 Nunito,"Segoe UI",sans-serif;background:var(--fliese) linear-gradient(var(--fuge) 2px,transparent 2px) 0 0/64px 64px;background-image:linear-gradient(var(--fuge) 2px,transparent 2px),linear-gradient(90deg,var(--fuge) 2px,transparent 2px);background-size:64px 64px}
+h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}h1,h2,h3{font-weight:800;line-height:1.15}ul,ol{list-style:none}small{font-size:15px;font-weight:400}b{font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--papier);border:2px solid var(--tinte);border-radius:10px;padding:8px 16px;min-height:46px;line-height:1.2}
+button small{display:block}button:hover{background:#eef6f8}button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within span{outline:4px solid var(--tomate);outline-offset:2px}
+.haupt{background:var(--tinte);color:#fff}.haupt:hover{background:#23486a}
+.gut{background:var(--gutbg)!important;border-color:var(--gurke)!important;opacity:1}.schlecht{background:var(--nobg)!important;border-color:var(--tomate)!important}
+.blatt{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;max-width:1240px;margin:auto;padding:18px 20px 40px;align-items:start}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+/* Eingang */
+.eingang{max-width:460px;margin:12vh auto;background:var(--papier);border:3px solid var(--tinte);border-radius:14px;padding:32px;display:grid;gap:14px}
+.meldung{max-width:640px;margin:20px auto;padding:12px 16px;background:var(--tippbg);border-radius:8px}
+/* Tier im Einkaufswagen */
+.figur{position:relative;display:inline-block;width:132px;height:150px;flex:none}.figur .karren{position:absolute;left:0;bottom:-8px;width:128px;transform:scaleX(-1)}.figur .tier{position:absolute;width:86px;left:16px;top:0}
+.figur.klein{width:54px;height:62px}.figur.klein .karren{width:52px;bottom:-3px}.figur.klein .tier{width:35px;left:7px}
+/* Geschäft */
+.laden{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:center;background:var(--papier);border:3px solid var(--tinte);border-radius:6px 6px 0 0;padding:44px 22px 10px;position:relative;overflow:hidden}
+.laden::before{content:"";position:absolute;inset:0 0 auto;height:30px;background:repeating-linear-gradient(90deg,var(--regal) 0 38px,#fff 38px 76px);border-bottom:3px solid var(--tinte)}
+.laden .figur{grid-row:1/3}.tafel{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}.tafel h1{font-size:42px;letter-spacing:-.5px}.tafel p{font-size:20px}.gruss h2{font-size:22px;margin-bottom:2px}.gruss p{max-width:56ch}
+.regale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--tinte);border:3px solid var(--tinte);border-top:0}
+.regal{border:0;border-radius:0;padding:0 0 12px;background:#c4dfe3;display:grid;grid-template-rows:auto 112px auto;gap:6px;text-align:center}
+.regal:hover{background:#d8ecef}.regal:focus-visible{z-index:1}
+.schild{justify-self:center;background:#fff;border:2px solid var(--tinte);border-top:0;border-radius:0 0 8px 8px;padding:8px 14px;min-height:60px;display:grid;align-content:center;max-width:94%}
+.schild b{font-size:19px;font-weight:800}.dran .schild{background:var(--schild)}
+.szene{display:grid;place-items:center;align-content:center;gap:8px;pointer-events:none}.szene img{width:44px}
+.bretter{display:grid;grid-template-columns:repeat(4,46px);gap:0 8px;row-gap:12px}.bretter img{border-bottom:5px solid var(--regal);box-sizing:content-box;width:46px}
+.szene .tueten{display:flex;gap:10px}.szene .tueten i,.tueten button{font-style:normal;font-weight:800;background:#d9b382;border:2px solid var(--tinte);border-radius:3px 3px 8px 8px;clip-path:none}
+.szene .tueten i{padding:28px 11px 12px;font-size:20px;border-top-style:dashed}
+.papier{font:26px/1.15 Hand,cursive;background:#fff;border:2px solid var(--tinte);padding:8px 22px 8px 14px;transform:rotate(-3deg);text-align:left}
+.sprech{background:#fff;border:2px solid var(--tinte);border-radius:14px 14px 14px 2px;padding:6px 14px;font-weight:700;display:inline-flex;align-items:center;gap:4px}.sprech.ich{background:var(--regal);color:#fff;border-radius:14px 14px 2px 14px}
+.muenzen{display:flex;align-items:center;gap:6px}.muenzen i{display:grid;place-items:center;border-radius:50%;border:2px solid var(--tinte);font-style:normal;font-weight:800;background:#e7c14a}.muenzen .m2{width:70px;height:70px;border:8px solid #b9c2c9;outline:2px solid var(--tinte)}.muenzen .m1{width:62px;height:62px;background:#cfd6da;border:8px solid #dcb440;outline:2px solid var(--tinte)}.muenzen .c{width:54px;height:54px}
+.marken{display:flex;justify-content:center;gap:7px}.marken i{width:20px;height:20px;border:2px dashed var(--tinte);border-radius:50%}.marken i.an{background:var(--tomate);border:2px solid var(--tinte)}.marken.gross i{width:46px;height:46px}
+.theke{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--papier);border:3px solid var(--tinte);border-top:0;border-radius:0 0 6px 6px;padding:14px 18px}
+fieldset{border:0;display:flex;align-items:center}legend{float:left;margin-right:12px;font-weight:700}
+fieldset label span{display:block;padding:9px 14px;border:2px solid var(--tinte);margin-left:-2px;cursor:pointer;background:#fff}fieldset input{position:absolute;opacity:0}fieldset input:checked+span{background:var(--tinte);color:#fff}
+/* Kassenzettel */
+aside{position:sticky;top:18px}
+.bon{background:#fff;padding:20px 16px 26px;font:15px/1.4 Consolas,"SFMono-Regular",Menlo,monospace;filter:drop-shadow(0 2px 0 var(--fuge)) drop-shadow(0 6px 10px rgb(20 48 74/.18));--z:9px;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.bon h2{font:800 20px/1.1 Nunito,sans-serif;text-align:center}.bon h2 small{display:block;margin-top:3px}.mitte{text-align:center;padding:6px 0 8px;border-bottom:2px dashed var(--tinte)}
+.bon ol{min-height:150px;padding:8px 0}.bon li{display:flex;gap:8px;justify-content:space-between}.bon li span{overflow-wrap:anywhere}.bon li i{font-style:normal}.bon .kopf{font-weight:700;margin-top:6px}.bon .leer{display:block}
+.bon .neu{animation:druck .35s steps(4)}@keyframes druck{from{max-height:0;opacity:0}to{max-height:60px}}
+.summe b{white-space:nowrap}.summe{display:flex;justify-content:space-between;gap:8px;border-top:2px dashed var(--tinte);padding-top:8px;margin-bottom:12px}.bon button{font:14px/1.2 Nunito,sans-serif;min-height:36px;padding:4px 10px;border-width:1px;width:100%}
+/* Aufgabe */
+.weg{padding-top:14px;display:grid;grid-template-columns:auto auto 1fr;gap:18px;align-items:center;margin-bottom:12px}.weg h2{font-size:24px}
+.spur{height:10px;background:#fff;border:2px solid var(--tinte);border-radius:5px;position:relative;margin:26px 26px 0 22px}.spur>i{display:block;height:100%;background:var(--schild)}.spur .figur{position:absolute;bottom:4px;transition:left .4s}
+.aufgabe{background:var(--papier);border:3px solid var(--tinte);border-radius:8px;padding:22px 28px 26px;min-height:440px}
+.auf{display:grid;gap:2px;margin-bottom:16px;padding-left:14px;border-left:8px solid var(--schild)}.auf b{font-size:21px;line-height:1.25}.auf span{font-size:17px}
+.gross{font-size:32px;font-weight:800;line-height:1.25;margin:10px 0 16px}.uebers{font-size:20px;margin:0 0 14px}
+.hoer{display:none;min-height:0;padding:5px;border:0;background:none;vertical-align:middle;border-radius:50%;line-height:0}.hoer svg{width:26px;height:26px}.stimme .hoer{display:inline-block}
+.auslage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 0}.auslage>*{height:132px;border:0;border-bottom:12px solid var(--regal);border-radius:0;display:grid;place-items:center;background:#eef7f8;padding:6px}.auslage img{height:100px;width:auto}.auslage button:hover{background:var(--tippbg)}.auslage button:disabled{opacity:.35}
+.ware{display:flex;align-items:center;gap:20px;font-size:22px;margin:4px 0 16px}.ware img{width:128px;background:#eef7f8;border-bottom:10px solid var(--regal);padding:6px}.ware b{font-size:28px;font-weight:800}
+.maske,.diff{font-weight:700;font-size:25px;letter-spacing:1px}.diff i{font-style:normal;color:var(--tomate);text-decoration:line-through}.diff u{color:var(--tomate);text-decoration:none}
+.feld{display:flex;align-items:center;gap:12px;max-width:560px;font-size:26px;font-weight:700}.feld.lang{max-width:none}.feld span{white-space:nowrap;flex:none}
+input[type=text]{font:700 25px/1.3 Nunito,"Segoe UI",sans-serif;color:inherit;width:100%;padding:9px 14px;border:3px solid var(--tinte);border-radius:8px;background:#fff}input:disabled{background:var(--gutbg);opacity:1}
+.tasten{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tasten button{width:44px;min-height:42px;padding:0;font-weight:700;font-size:20px;border-width:1px}
+#fb{margin-top:16px;border-radius:8px;padding:12px 16px}#fb:empty{display:none}#fb.gut,#fb.schlecht,#fb.tipp{border-left:8px solid}#fb.tipp{background:var(--tippbg);border-color:var(--schild)}#fb button{margin-top:8px}#fb .hoer{margin:0}
+.loes{font-size:24px;font-weight:800}
+.wahl{display:flex;flex-wrap:wrap;gap:12px}.wahl button{font-size:21px;font-weight:700;min-width:130px;min-height:58px}.wahl.saetze{display:grid}.wahl.saetze button{text-align:left}
+.laufband{height:170px;margin:6px 0 20px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(var(--tinte),var(--tinte)) 0 100%/100% 18px no-repeat,#eef7f8}.stueck{display:flex;align-items:center;gap:16px;margin-bottom:10px;animation:rollen .45s ease-out}.stueck img{height:124px}.stueck b{font-size:34px;font-weight:800}.stueck.weg{transform:translateY(130px);opacity:0;transition:.35s;margin:0;display:flex}
+@keyframes rollen{from{transform:translateX(-70%)}}
+.wahl.tueten{justify-content:center;gap:24px}.tueten button{font-size:32px;width:150px;padding:44px 0 26px;border-top:3px dashed var(--tinte)}.tueten button:hover{background:#e6c79c}
+.text li{padding:3px 0}.text button{border:0;padding:4px 8px;min-height:0;font-size:22px;font-weight:700;text-align:left;border-radius:4px}.text button:hover{background:var(--tippbg)}.text li span{display:block;padding:0 8px 4px}.text li span[hidden]{display:none}.text.klein{font-size:19px;background:#eef7f8;padding:12px 16px;border-radius:6px;margin-bottom:14px}.aufgabe h3{font-size:22px;margin-bottom:8px}
+.zwei{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}.liste{font:26px/1.3 Hand,cursive;border:2px solid var(--tinte);padding:12px 18px;min-height:210px;transform:rotate(1deg);background:repeating-linear-gradient(#fff 0 33px,var(--fuge) 33px 34px)}.liste h3{font:28px/1.2 Hand,cursive}
+.mehrzahl{display:flex;flex-wrap:wrap;gap:30px;align-items:center;margin-bottom:16px}.mehrzahl img{width:86px}.mehrzahl b{display:block;font-size:22px}.mehrzahl span:first-child{border-right:2px dashed var(--tinte);padding-right:28px}
+.karten{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}.karten i,.karten>b{font-style:normal;background:#eef7f8;border:1px solid var(--tinte);border-radius:5px;padding:4px 12px;font-size:19px;display:inline-flex;align-items:center;gap:8px}.karten>b{background:var(--schild)}.karten img{width:34px}
+.regeltafel{border-collapse:collapse;margin:0 0 16px;font-size:19px}.regeltafel td{border:1px solid var(--tinte);padding:4px 14px}.regeltafel td:first-child{background:#eef7f8}
+.strich{display:inline-block;width:90px;border-bottom:4px solid;text-decoration:none}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:66px;border-bottom:4px solid var(--tinte);padding-bottom:8px;margin-bottom:16px;font-size:30px}.vorrat{display:flex;flex-wrap:wrap;gap:8px;min-height:54px}.reihe button,.vorrat button{font-size:22px;font-weight:700}
+.blase{display:flex;gap:14px;align-items:center;margin-bottom:18px}.blase img{width:92px}.blase p{border:2px solid var(--tinte);border-radius:16px 16px 16px 2px;padding:10px 18px;font-size:24px;font-weight:700}.blase small{display:block;font-size:17px}
+.schale{min-height:96px;background:#dfe7ea;border:3px solid var(--tinte);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.boerse{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.muenze{border-radius:50%;padding:0;font-weight:800;min-height:0;background:#e7c14a}.muenze:hover{background:#f3d673}.m2,.m1{width:72px;height:72px;box-shadow:inset 0 0 0 8px #b9c2c9}.m1{width:66px;height:66px;background:#cfd6da;box-shadow:inset 0 0 0 8px #dcb440}.c50{width:64px;height:64px}.c20{width:58px;height:58px}.c10{width:52px;height:52px}
+.schein{width:120px;height:66px;font-weight:800;font-size:22px;border-radius:4px;background:#c3cdc6}.schein.s10{background:#eab7a4}.schale .schein{width:96px;height:56px}
+.handy{border:3px solid var(--tinte);border-radius:18px;overflow:hidden;max-width:620px;margin-bottom:14px}.handy h3{background:var(--regal);color:#fff;padding:8px 18px;margin:0;font-size:19px}#vl{padding:12px 14px;display:grid;gap:8px;background:#eef7f8}
+.nachricht{display:flex;gap:8px;align-items:end;max-width:88%}.nachricht img{width:44px}.nachricht p{background:#fff;border:1px solid var(--tinte);border-radius:14px 14px 14px 2px;padding:7px 14px;font-weight:700}.nachricht small{display:block}.nachricht.ich{justify-self:end}.nachricht.ich p{background:var(--regal);color:#fff;border-radius:14px 14px 2px 14px}
+.heft{font:28px/40px Hand,cursive;background:repeating-linear-gradient(#fff 0 38px,var(--fuge) 38px 40px);border:2px solid var(--tinte);padding:0 20px 40px 46px;list-style:decimal}
+.ende{display:grid;justify-items:center;align-content:center;text-align:center;gap:14px}.ende h1{font-size:38px}.ende .knoepfe,.ende .karten{justify-content:center}.ende .ware{display:none}
+.worte{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:4px 18px}.worte div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--fuge);padding:4px 0}.worte img{width:52px}.worte p{flex:1;line-height:1.2}.worte span{display:block}
+.kasse{display:flex;justify-content:space-between;font-size:34px;margin-bottom:8px}.kasse b{font-weight:800}
+.quelle{margin-top:14px;font-size:14px}.quelle a{color:inherit}
+textarea{width:100%;font:15px/1.5 Consolas,Menlo,monospace;padding:14px;border:2px solid var(--tinte);border-radius:8px;color:inherit}
+@media(max-width:900px){.blatt{grid-template-columns:minmax(0,1fr);padding:12px}aside{position:static}.regale{grid-template-columns:repeat(2,minmax(0,1fr))}.zwei{grid-template-columns:minmax(0,1fr)}.aufgabe{padding:16px}.weg{grid-template-columns:auto 1fr}.spur{grid-column:1/-1}.tafel h1{font-size:34px}.auslage>*{height:100px}.auslage img{height:72px}.tueten button{width:29%}.wahl.tueten{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:620px){.laden{grid-template-columns:minmax(0,1fr)}.laden .figur{grid-row:auto}.regale{grid-template-columns:minmax(0,1fr)}.feld{flex-wrap:wrap}.auslage>*{height:84px}.auslage img{height:58px}fieldset{flex-wrap:wrap}}
