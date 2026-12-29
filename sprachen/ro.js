@@ -2,7 +2,7 @@
 (window.TEXTE = window.TEXTE || {}).ro = {
   hallo: 'Bună, {x}!', geschichte: 'Astăzi vin prieteni la tine. Fă cumpărăturile, plătește la casă și scrie-i Miei un mesaj.',
   code_frage: 'Cum se numește animalul tău?', code_falsch: 'Nu cunosc acest animal. Mai uită-te o dată la link.', los: 'Începe',
-  neu: 'Nou pentru tine', punkte: 'Puncte de fidelitate', schwer: 'Cât de greu?', st1: 'ușor', st2: 'mediu', st3: 'greu', worte: 'Cuvinte', bon: 'Bonul tău', bon_leer: 'Aici apare tot ce scrii.',
+  neu: 'nou', themen: 'Toate temele', punkte: 'Puncte de fidelitate', schwer: 'Cât de greu?', st1: 'ușor', st2: 'mediu', st3: 'greu', worte: 'Cuvinte', bon: 'Bonul tău', bon_leer: 'Aici apare tot ce scrii.',
   bon_lehrer: 'Pentru profesor', kopieren: 'Copiază', kopiert: 'S-a copiat.', markiert: 'Textul este selectat. Apasă Ctrl + C (Strg + C).', alles_neu: 'Începe de la zero', alles_neu2: 'Ștergi toate punctele? Apasă încă o dată.',
   schnell: 'Casa rapidă', schnell_zu: 'Se deschide la 6 puncte', schnell_auf: '60 de secunde: scrie în germană ce vezi pe bandă.', rekord: 'Record: {x}', schnell_ende: '{x} cuvinte!', schnell_neu: 'Record nou!', weiter_wort: 'Sari peste',
   a_korb: 'Pune în cărucior:', a_merk: 'Citește cuvântul și ține-l minte. Apoi scrie-l.', a_schreib: 'Ce este în imagine? Scrie cuvântul cu „der”, „die” sau „das”.',

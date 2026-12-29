@@ -58,7 +58,7 @@ function eingang(falsch) {
 async function themeLaden(id) { const v = '?v=' + KINDER.fassung; if (!window.THEMEN?.[id]) await lade(`themen/${id}.js${v}`); const u = id + '.' + KIND.sprache; if (!window.UEBERSETZUNG?.[u]) await lade(`themen/${u}.js${v}`); }
 async function themen() {
   for (const t of KIND.themen) await themeLaden(t);
-  app.innerHTML = `<div class="eingang"><h1>${T('hallo', { x: KIND.tier })}</h1>${KIND.themen.map(t => `<button data-t="${t}" class="haupt"><b lang="de">${THEMEN[t].titel}</b><small>${UEBERSETZUNG[t + '.' + KIND.sprache][THEMEN[t].titel]}${LS.get(`du_${CODE}_${t}`) ? '' : ' (' + T('neu') + ')'}</small></button>`).join('')}</div>`;
+  app.innerHTML = `<div class="eingang"><h1>${T('hallo', { x: KIND.tier })}</h1>${KIND.themen.map(t => `<button data-t="${t}" class="haupt"><b lang="de">${THEMEN[t].titel}</b><small>${zweit() ? UEBERSETZUNG[t + '.' + KIND.sprache][THEMEN[t].titel] : ''}${LS.get(`du_${CODE}_${t}`) ? '' : ' (' + T('neu') + ')'}</small></button>`).join('')}</div>`;
   $$('[data-t]').forEach(b => b.onclick = () => thema(b.dataset.t));
 }
 async function thema(id) {
@@ -94,10 +94,10 @@ function laden() {
   rahmen(`<header class="laden">${figur()}<div class="tafel"><h1 lang="de">${TH.titel}</h1>${zweit() ? `<p>${ue(TH.titel)}</p>` : ''}</div><div class="gruss"><h2>${T('hallo', { x: KIND.tier })}</h2><p>${nx < 0 ? T('alle_fertig') : T('geschichte')}</p></div></header>
   <div class="regale">${TH.stationen.map((s, i) => `<button type="button" class="regal ${s.id}${i === nx ? ' dran' : ''}" data-s="${i}"><span class="schild"><b lang="de">${s.de}</b>${zweit() && ue(s.de) !== s.de ? `<small>${ue(s.de)}</small>` : ''}</span><span class="szene" lang="de" aria-hidden="true">${SZENE[s.id]()}</span><span class="marken" aria-label="${D.st[s.id]?.p || 0} / 3">${[1, 2, 3].map(n => `<i class="${(D.st[s.id]?.p || 0) >= n ? 'an' : ''}"></i>`).join('')}</span></button>`).join('')}</div>
   <div class="theke"><fieldset><legend>${T('schwer')}</legend>${[1, 2, 3].map(n => `<label><input type="radio" name="st" value="${n}" ${D.stufe === n ? 'checked' : ''}><span>${T('st' + n)}</span></label>`).join('')}</fieldset>
-  ${knopf('worte', 'worte')}<button type="button" id="schnell" ${p < 6 ? 'disabled' : ''}><b lang="de">${DE.schnell}</b><small>${p < 6 ? T('schnell_zu') : D.rekord ? T('rekord', { x: D.rekord }) : T('schnell')}</small></button></div>${speicherOk ? '' : `<p class="meldung">${T('speicher')}</p>`}<p class="quelle" lang="de">Bilder: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>`);
+  ${KIND.themen.length > 1 ? knopf('themen', 'themen') : ''}${knopf('worte', 'worte')}<button type="button" id="schnell" ${p < 6 ? 'disabled' : ''}><b lang="de">${DE.schnell}</b><small>${p < 6 ? T('schnell_zu') : D.rekord ? T('rekord', { x: D.rekord }) : T('schnell')}</small></button></div>${speicherOk ? '' : `<p class="meldung">${T('speicher')}</p>`}<p class="quelle" lang="de">Bilder: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>`);
   $$('[data-s]').forEach(b => b.onclick = () => station(+b.dataset.s));
   $$('[name=st]').forEach(r => r.onchange = () => { D.stufe = +r.value; sichern(); });
-  $('#worte').onclick = worte; $('#schnell').onclick = schnell;
+  if ($('#themen')) $('#themen').onclick = themen; $('#worte').onclick = worte; $('#schnell').onclick = schnell;
 }
 
 // ---------- Aufgaben zusammenstellen ----------

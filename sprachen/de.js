@@ -2,7 +2,7 @@
 (window.TEXTE = window.TEXTE || {}).de = {
   hallo: 'Hallo, {x}!', geschichte: 'Heute kommen Freunde zu dir. Kauf ein, zahl an der Kassa und schreib Mia eine Nachricht.',
   code_frage: 'Wie heißt dein Tier?', code_falsch: 'Dieses Tier kenne ich nicht. Schau noch einmal auf deinen Link.', los: 'Los geht’s',
-  neu: 'Neu für dich', punkte: 'Treuepunkte', schwer: 'Wie schwer?', st1: 'leicht', st2: 'mittel', st3: 'schwer', worte: 'Wörter', bon: 'Dein Kassenzettel', bon_leer: 'Hier steht alles, was du schreibst.',
+  neu: 'neu', themen: 'Alle Themen', punkte: 'Treuepunkte', schwer: 'Wie schwer?', st1: 'leicht', st2: 'mittel', st3: 'schwer', worte: 'Wörter', bon: 'Dein Kassenzettel', bon_leer: 'Hier steht alles, was du schreibst.',
   bon_lehrer: 'Für die Lehrkraft', kopieren: 'Kopieren', kopiert: 'Kopiert.', markiert: 'Der Text ist markiert. Drück Strg + C.', alles_neu: 'Von vorne anfangen', alles_neu2: 'Alle Punkte löschen? Noch einmal klicken.',
   schnell: 'Schnellkassa', schnell_zu: 'Ab 6 Treuepunkten offen', schnell_auf: '60 Sekunden: Schreib, was auf dem Band liegt.', rekord: 'Rekord: {x}', schnell_ende: '{x} Wörter!', schnell_neu: 'Neuer Rekord!', weiter_wort: 'Auslassen',
   a_korb: 'Leg in den Einkaufswagen:', a_merk: 'Lies das Wort und merk es dir. Dann schreib es.', a_schreib: 'Was ist das? Schreib das Wort mit der, die oder das.',
